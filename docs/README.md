@@ -8,7 +8,7 @@
 
 ### Requisitos
 
-- Tener instalado **.NET 10** en tu sistema.
+- Tener instalado **.NET 10** o **.NET 11** en tu sistema (el proyecto compila para ambos frameworks: `net10.0` y `net11.0`).
 - Tener instalado `make` y `sqlite3` (opcional, solo si deseas reiniciar la base de datos manualmente).
 - Contar con el paquete **LibVLCSharp** y la biblioteca nativa **`libvlc`** instalada en el sistema para habilitar el reproductor de audio integrado.
 
@@ -48,8 +48,11 @@ Además, instala la biblioteca nativa `libvlc` según tu distribución Linux:
 Ubícate en la carpeta raíz del proyecto y ejecuta:
 
 ```bash
-# Compilar y abrir la aplicación
+# Compilar y abrir la aplicación (usa .NET 11 por defecto)
 make ejecutar
+
+# Ejecutar explícitamente con .NET 10
+make ejecutar FRAMEWORK=net10.0
 ```
 
 Si solo deseas compilar sin abrir la ventana o limpiar archivos temporales:

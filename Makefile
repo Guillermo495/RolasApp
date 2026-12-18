@@ -4,6 +4,8 @@
 
 DOTNET = dotnet
 CONFIGURACION ?= Release
+# Framework con el que se ejecuta la app (el proyecto compila para net10.0 y net11.0)
+FRAMEWORK ?= net11.0
 
 SOLUCION = RolasApp.slnx
 PROYECTO = src/RolasApp/RolasApp.csproj
@@ -34,7 +36,7 @@ ejecutar:
 	@true
 else
 ejecutar: compilar
-	$(DOTNET) run --project $(PROYECTO) --configuration $(CONFIGURACION) --no-build
+	$(DOTNET) run --project $(PROYECTO) --configuration $(CONFIGURACION) --framework $(FRAMEWORK) --no-build
 endif
 
 # Compila el reporte en LaTeX dentro de docs/ y abre el PDF resultante
